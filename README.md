@@ -133,4 +133,5 @@ npm run dev        # Starts on http://localhost:5173
 
 ## 📄 License
 
-MIT © 2025 Hakim Project
+
+ © 2026 Hakim Project
