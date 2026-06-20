@@ -1,7 +1,6 @@
 import { useState, useEffect } from 'react';
 import './index.css';
 
-// Pages
 import Login from './pages/Login';
 import Home from './pages/Home';
 import Advisor from './pages/Advisor';
@@ -14,13 +13,19 @@ import Selam from './pages/Selam';
 import Agriculture from './pages/Agriculture';
 import Emergency from './pages/Emergency';
 
-const NAV_ITEMS = [
-  { id: 'home',      icon: '🏠', label: 'Home' },
-  { id: 'selam',     icon: '🤱', label: 'Selam' },
-  { id: 'agri',      icon: '🌾', label: 'Farmers' },
-  { id: 'advisor',   icon: '🤖', label: 'AI Chat' },
-  { id: 'emergency', icon: '🚨', label: 'Emergency' },
+const NAV = [
+  { id: 'home',      icon: '⌂',  label: 'Home' },
+  { id: 'selam',     icon: '◎',  label: 'Selam' },
+  { id: 'agri',      icon: '◈',  label: 'Farmers' },
+  { id: 'advisor',   icon: '⬡',  label: 'AI Chat' },
+  { id: 'emergency', icon: '◉',  label: 'SOS' },
 ];
+
+const PAGES = {
+  home: Home, advisor: Advisor, scan: SkinScan, product: ProductTruth,
+  beauty: BeautyProfile, wellbeing: WellbeingReport, spa: Spa,
+  selam: Selam, agri: Agriculture, emergency: Emergency,
+};
 
 export default function App() {
   const [splashDone, setSplashDone]   = useState(false);
@@ -29,103 +34,92 @@ export default function App() {
   const [user, setUser]               = useState(null);
   const [authChecked, setAuthChecked] = useState(false);
 
-  // Check persisted auth on mount
   useEffect(() => {
     const token = localStorage.getItem('hakim_token');
-    const savedUser = localStorage.getItem('hakim_user');
-    if (token && savedUser) {
-      try { setUser(JSON.parse(savedUser)); } catch { /* ignore parse errors */ }
-    }
+    const saved = localStorage.getItem('hakim_user');
+    if (token && saved) { try { setUser(JSON.parse(saved)); } catch {} }
     setAuthChecked(true);
   }, []);
 
-  // Splash timer
   useEffect(() => {
-    const t = setTimeout(() => setSplashDone(true), 2200);
+    const t = setTimeout(() => setSplashDone(true), 2000);
     return () => clearTimeout(t);
   }, []);
 
   const go = (id) => { setScreen(id); window.scrollTo(0, 0); };
 
-  function handleLogin(userData) {
-    setUser(userData);
-  }
-
   function handleLogout() {
     localStorage.removeItem('hakim_token');
     localStorage.removeItem('hakim_user');
-    setUser(null);
-    setScreen('home');
+    setUser(null); setScreen('home');
   }
 
-  const pages = {
-    home: Home, advisor: Advisor, scan: SkinScan, product: ProductTruth,
-    beauty: BeautyProfile, wellbeing: WellbeingReport, spa: Spa,
-    selam: Selam, agri: Agriculture, emergency: Emergency,
-  };
-  const ActivePage = pages[screen] || Home;
+  const ActivePage = PAGES[screen] || Home;
 
-  // Don't render until we've checked localStorage
   if (!authChecked) return null;
 
-  // Show login screen if not authenticated
-  if (!user) {
-    return (
-      <>
-        <div className={`splash${splashDone ? ' hide' : ''}`}>
-          <div className="splash-logo">Hakim</div>
-          <div className="splash-am">ሃኪም</div>
-          <div className="splash-tagline">Ethiopian Wellness Super-App</div>
-          <div className="splash-bar"><div className="splash-fill" /></div>
-        </div>
-        {splashDone && <Login onLogin={handleLogin} />}
-      </>
-    );
-  }
+  /* ── Splash ───────────────────────────────────────── */
+  const Splash = (
+    <div className={`splash${splashDone ? ' hide' : ''}`}>
+      <div className="splash-logo">Hakim Bet</div>
+      <div className="splash-am">ሃኪም ቤት</div>
+      <div className="splash-tagline">Clinical AI Wellness · Ethiopia</div>
+      <div className="splash-bar"><div className="splash-fill" /></div>
+    </div>
+  );
+
+  if (!user) return <>{Splash}{splashDone && <Login onLogin={setUser} />}</>;
 
   return (
     <>
-      {/* SPLASH */}
-      <div className={`splash${splashDone ? ' hide' : ''}`}>
-        <div className="splash-logo">Hakim</div>
-        <div className="splash-am">ሃኪም</div>
-        <div className="splash-tagline">Ethiopian Wellness Super-App</div>
-        <div className="splash-bar"><div className="splash-fill" /></div>
-      </div>
-
-      {/* APP */}
+      {Splash}
       <div className="app">
-        {/* TOPBAR */}
+
+        {/* ── Topbar ──────────────────────────────────── */}
         <div className="topbar">
-          <div className="tlogo" onClick={() => go('home')} style={{ cursor: 'pointer' }}>
-            <div className="tlogo-mark">🌿</div>
+          <div className="tlogo" onClick={() => go('home')}>
+            <div className="tlogo-mark">H</div>
             <div>
-              <span className="tlogo-name">Hakim</span>
-              <span className="tlogo-sub">ሃኪም · Wellness Super-App</span>
+              <span className="tlogo-name">Hakim Bet</span>
+              <span className="tlogo-sub">ሃኪም ቤት · Clinical AI</span>
             </div>
           </div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+
+          <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
             <div className="lang-toggle">
               <button className={`ltbtn${lang === 'en' ? ' on' : ''}`} onClick={() => setLang('en')}>EN</button>
               <button className={`ltbtn${lang === 'am' ? ' on' : ''}`} onClick={() => setLang('am')}>አማ</button>
             </div>
-            <button
-              onClick={handleLogout}
-              style={{ padding: '4px 10px', fontSize: 11, borderRadius: 10, border: '1px solid rgba(255,255,255,0.2)', background: 'transparent', color: 'var(--g4)', cursor: 'pointer', fontFamily: 'Outfit,sans-serif' }}
-            >
-              Sign out
-            </button>
+            {/* User chip */}
+            <div style={{
+              display: 'flex', alignItems: 'center', gap: 6,
+              padding: '4px 10px', borderRadius: 'var(--r)',
+              border: '1px solid var(--border)', cursor: 'pointer',
+              background: 'var(--surface-2)',
+            }} onClick={handleLogout} title="Sign out">
+              <div style={{
+                width: 20, height: 20, borderRadius: 'var(--r-sm)',
+                background: 'var(--accent)', color: '#fff',
+                fontSize: 10, fontWeight: 700,
+                display: 'flex', alignItems: 'center', justifyContent: 'center',
+              }}>
+                {(user.name || 'U')[0].toUpperCase()}
+              </div>
+              <span style={{ fontSize: 11, fontWeight: 600, color: 'var(--ink-2)' }}>
+                {(user.name || 'User').split(' ')[0]}
+              </span>
+            </div>
           </div>
         </div>
 
-        {/* ACTIVE SCREEN */}
+        {/* ── Active Screen ──────────────────────────── */}
         <div className="screen on">
           <ActivePage go={go} lang={lang} user={user} />
         </div>
 
-        {/* BOTTOM NAV */}
+        {/* ── Bottom Nav ─────────────────────────────── */}
         <div className="bnav">
-          {NAV_ITEMS.map(item => (
+          {NAV.map(item => (
             <button
               key={item.id}
               className={`bnav-btn${screen === item.id ? ' on' : ''}`}
@@ -136,6 +130,7 @@ export default function App() {
             </button>
           ))}
         </div>
+
       </div>
     </>
   );
