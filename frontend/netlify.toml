@@ -1,7 +1,6 @@
 [build]
-  base    = "hakim-app/frontend"
-  command = "npm run build"
-  publish = "hakim-app/frontend/dist"
+  command = "npm install && npm run build"
+  publish = "dist"
 
 [[redirects]]
   from   = "/*"
