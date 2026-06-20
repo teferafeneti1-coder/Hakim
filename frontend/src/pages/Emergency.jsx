@@ -201,7 +201,7 @@ export default function Emergency({ go }) {
         {!isPremium ? (
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, background: 'var(--gold3)', border: '1px solid var(--gold)', borderRadius: 'var(--radius-sm)', padding: 10, fontSize: 12, color: '#8B5E0A' }}>
             🔒 Subscribe to unlock real-time GPS tracking of your assigned ambulance, live ETA, and driver contact.
-            <button className="btn btn-gold btn-sm" onClick={unlockPremium} style={{ marginLeft: 'auto', whiteSpace: 'nowrap' }}>Unlock</button>
+            <button className="btn btn-gold btn-sm" onClick={() => window.open('https://fana-link-e8gt.vercel.app/', '_blank')} style={{ marginLeft: 'auto', whiteSpace: 'nowrap' }}>Unlock</button>
           </div>
         ) : (
           <>
@@ -261,7 +261,7 @@ export default function Emergency({ go }) {
           </div>
           {f.type === 'paid' ? (
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
-              <button className="btn btn-gold btn-sm" style={{ width: '100%', padding: 10 }} onClick={unlockPremium}>Subscribe — 500 ETB/mo</button>
+              <button className="btn btn-gold btn-sm" style={{ width: '100%', padding: 10 }} onClick={() => window.open('https://fana-link-e8gt.vercel.app/', '_blank')}>Subscribe — 500 ETB/mo</button>
               <button className="btn btn-emergency btn-sm" style={{ width: '100%', padding: 10 }} onClick={() => alert('📞 Calling Hakim Emergency Network...\n\nPay-per-use rate: 800 ETB per dispatch\nALS Ambulance with midwife on board\nAverage response: 6 minutes in Addis Ababa')}>📞 Call (pay-per-use)</button>
             </div>
           ) : (
