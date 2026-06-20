@@ -1,0 +1,9 @@
+[build]
+  base    = "hakim-app/frontend"
+  command = "npm run build"
+  publish = "hakim-app/frontend/dist"
+
+[[redirects]]
+  from   = "/*"
+  to     = "/index.html"
+  status = 200
