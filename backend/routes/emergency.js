@@ -1,73 +1,44 @@
-const express = require('express');
-const EmergencyRequest = require('../models/EmergencyRequest');
-const router = express.Router();
+const express  = require('express');
+const supabase  = require('../lib/supabase');
+const router    = express.Router();
 
-// ─── Trigger Emergency ────────────────────────────────────────────────────────
+// POST /api/emergency — trigger SOS
 router.post('/', async (req, res) => {
   try {
     const { userId, type, lat, lng, address, description } = req.body;
-    if (!lat || !lng) return res.status(400).json({ message: 'Location coordinates required.' });
+    if (!lat || !lng) return res.status(400).json({ message: 'Location required.' });
 
-    const request = await EmergencyRequest.create({
-      user: userId,
-      type: type || 'general',
-      location: { lat, lng, address },
-      description,
-    });
+    const { data, error } = await supabase
+      .from('emergency_requests')
+      .insert({ user_id: userId || null, type: type || 'pregnancy', lat, lng, address, description })
+      .select('id, status').single();
 
-    // TODO: Notify nearby midwives via WebSocket / push notification
-    res.status(201).json({
-      message: 'Emergency request sent. Help is on the way.',
-      requestId: request._id,
-      status: request.status,
-    });
+    if (error) throw error;
+    res.status(201).json({ message: 'Emergency request sent. Help is on the way.', requestId: data.id, status: data.status });
   } catch (err) {
     res.status(500).json({ message: err.message });
   }
 });
 
-// ─── Get Emergency Status ─────────────────────────────────────────────────────
+// GET /api/emergency/:id
 router.get('/:id', async (req, res) => {
   try {
-    const request = await EmergencyRequest.findById(req.params.id)
-      .populate('user', 'name phone')
-      .populate('responders.responder', 'name phone');
-    if (!request) return res.status(404).json({ message: 'Emergency request not found.' });
-    res.json({ request });
+    const { data, error } = await supabase
+      .from('emergency_requests').select('*').eq('id', req.params.id).maybeSingle();
+    if (error) throw error;
+    if (!data) return res.status(404).json({ message: 'Not found.' });
+    res.json({ request: data });
   } catch (err) {
     res.status(500).json({ message: err.message });
   }
 });
 
-// ─── Get Nearby Facilities ────────────────────────────────────────────────────
+// GET /api/emergency/nearby
 router.get('/nearby', (req, res) => {
-  const { lat, lng } = req.query;
-  // Placeholder — integrate Google Maps / OpenStreetMap API
-  res.json({
-    lat: parseFloat(lat),
-    lng: parseFloat(lng),
-    facilities: [
-      { name: 'St. Paul Hospital', type: 'hospital', distance: '2.3 km', phone: '+251111234567' },
-      { name: 'Black Lion Hospital', type: 'hospital', distance: '4.1 km', phone: '+251111234568' },
-      { name: 'Addis Midwifery Clinic', type: 'clinic', distance: '1.2 km', phone: '+251911234569' },
-    ],
-  });
-});
-
-// ─── Update Emergency Status (for responders) ─────────────────────────────────
-router.patch('/:id/status', async (req, res) => {
-  try {
-    const { status } = req.body;
-    const request = await EmergencyRequest.findByIdAndUpdate(
-      req.params.id,
-      { status, ...(status === 'resolved' ? { resolvedAt: new Date() } : {}) },
-      { new: true }
-    );
-    if (!request) return res.status(404).json({ message: 'Request not found.' });
-    res.json({ request });
-  } catch (err) {
-    res.status(500).json({ message: err.message });
-  }
+  res.json({ facilities: [
+    { name: "St. Paul's Hospital", type: 'hospital', distance: '2.3 km', phone: '111' },
+    { name: 'Black Lion Hospital',  type: 'hospital', distance: '4.1 km', phone: '011-551-5509' },
+  ]});
 });
 
 module.exports = router;

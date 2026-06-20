@@ -1,10 +1,10 @@
-const Groq = require('groq-sdk');
+const Groq    = require('groq-sdk');
 const express = require('express');
-const router = express.Router();
+const router  = express.Router();
 
 const groq = new Groq({ apiKey: process.env.GROQ_API_KEY });
 
-// POST /api/ai/chat  — generic Groq proxy, keeps API key server-side
+// POST /api/ai/chat
 router.post('/chat', async (req, res) => {
   const { system, message, maxTokens = 300 } = req.body;
   if (!message) return res.status(400).json({ error: 'message required' });
