@@ -73,118 +73,180 @@ body{font-family:var(--font-body);background:#fff;color:var(--ink);-webkit-font-
 .logo-item:hover{opacity:0.65;}
 .logo-item svg{height:22px;width:auto;}
 
-/* ── Orb (right) ── */
-.hero-right{display:flex;align-items:center;justify-content:center;position:relative;overflow:visible;}
-.orb-wrap{position:relative;width:580px;height:580px;display:flex;align-items:center;justify-content:center;}
+/* ── Pills Scene ── */
+.hero-right{display:flex;align-items:center;justify-content:center;position:relative;}
+.pills-scene{
+  position:relative;
+  width:520px;height:520px;
+  flex-shrink:0;
+}
 
-/* High-fidelity CSS Liquid Glass Orb */
-.orb-css{
+/* Base capsule shape */
+.pill{
   position:absolute;
-  width:100%;height:100%;
-  transform:scale(1.25);
-  filter:hue-rotate(-55deg) saturate(250%) brightness(1.2) contrast(1.1);
-  animation:orbFloat 6s ease-in-out infinite;
+  border-radius:100px;
+  overflow:hidden;
 }
-@keyframes orbFloat{0%,100%{transform:scale(1.25) translateY(0)}50%{transform:scale(1.25) translateY(-22px)}}
 
-.orb-layer{position:absolute;border-radius:50%;}
-
-/* Base sphere — deep volumetric core */
-.orb-base{
-  inset:0;
-  background:radial-gradient(circle at 38% 35%,
-    rgba(180,120,255,0.95) 0%,
-    rgba(120,60,255,0.85) 25%,
-    rgba(80,20,200,0.75) 50%,
-    rgba(40,0,140,0.6) 70%,
-    rgba(10,0,60,0.3) 90%,
-    transparent 100%
+/* Blue pills */
+.pill-blue{
+  background:linear-gradient(135deg,
+    #7dd8ff 0%,
+    #3ab5f5 15%,
+    #1a90e0 35%,
+    #0e70c8 55%,
+    #0a5aaa 75%,
+    #083c80 100%
   );
+  box-shadow:
+    inset -4px -6px 12px rgba(0,0,0,0.25),
+    inset 3px 4px 8px rgba(255,255,255,0.35),
+    0 8px 24px rgba(14,112,200,0.4),
+    0 2px 8px rgba(0,0,0,0.2);
 }
 
-/* Shimmer layer — rotates slowly */
-.orb-shimmer{
-  inset:2%;
-  background:conic-gradient(
-    from 0deg at 40% 40%,
-    transparent 0deg,
-    rgba(200,160,255,0.4) 60deg,
-    transparent 120deg,
-    rgba(140,80,255,0.2) 200deg,
-    transparent 280deg,
-    rgba(200,140,255,0.35) 340deg,
-    transparent 360deg
+/* White pills */
+.pill-white{
+  background:linear-gradient(135deg,
+    #ffffff 0%,
+    #f0f4f8 25%,
+    #dde4ec 55%,
+    #c8d4e0 80%,
+    #b8c8d8 100%
   );
-  animation:shimmerSpin 8s linear infinite;
-  mix-blend-mode:screen;
-}
-@keyframes shimmerSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
-
-/* Inner glow — bright center */
-.orb-inner-glow{
-  inset:15%;
-  background:radial-gradient(circle at 40% 35%,
-    rgba(220,180,255,0.9) 0%,
-    rgba(160,100,255,0.6) 35%,
-    rgba(100,40,220,0.2) 65%,
-    transparent 100%
-  );
-  filter:blur(8px);
+  box-shadow:
+    inset -3px -5px 10px rgba(0,0,0,0.12),
+    inset 3px 4px 8px rgba(255,255,255,0.9),
+    0 6px 20px rgba(0,0,0,0.15),
+    0 2px 6px rgba(0,0,0,0.1);
 }
 
-/* Specular highlight — top-left glass catch-light */
-.orb-specular{
-  width:42%;height:38%;
+/* Shine highlight on each pill */
+.pill-shine{
+  position:absolute;
   top:8%;left:12%;
-  background:radial-gradient(ellipse at 40% 35%,
-    rgba(255,255,255,0.75) 0%,
-    rgba(255,255,255,0.35) 40%,
-    transparent 70%
+  width:65%;height:40%;
+  border-radius:100px;
+  background:linear-gradient(160deg,
+    rgba(255,255,255,0.7) 0%,
+    rgba(255,255,255,0.2) 60%,
+    transparent 100%
   );
-  filter:blur(6px);
-  animation:specularPulse 4s ease-in-out infinite alternate;
-}
-@keyframes specularPulse{from{opacity:0.85}to{opacity:1}}
-
-/* Rim light — bottom-right edge glow */
-.orb-rim{
-  inset:0;
-  background:radial-gradient(circle at 75% 75%,
-    rgba(160,100,255,0.5) 0%,
-    transparent 50%
-  );
-  mix-blend-mode:screen;
+  filter:blur(1px);
 }
 
-/* Caustics — floating light patterns */
-.orb-caustics{
+/* Seam line in middle of capsule */
+.pill-seam{
   position:absolute;
-  inset:-10%;
-  background:
-    radial-gradient(ellipse 30% 20% at 70% 20%, rgba(200,160,255,0.3), transparent 60%),
-    radial-gradient(ellipse 20% 30% at 20% 75%, rgba(140,80,255,0.2), transparent 60%),
-    radial-gradient(ellipse 25% 15% at 60% 80%, rgba(180,120,255,0.2), transparent 60%);
-  animation:causticsDrift 10s ease-in-out infinite alternate;
-  pointer-events:none;
-}
-@keyframes causticsDrift{
-  0%{transform:translate(0,0) scale(1);}
-  33%{transform:translate(12px,-8px) scale(1.04);}
-  66%{transform:translate(-8px,12px) scale(0.97);}
-  100%{transform:translate(6px,4px) scale(1.02);}
+  top:0;bottom:0;
+  left:50%;transform:translateX(-50%);
+  width:2px;
+  background:rgba(0,0,0,0.1);
 }
 
-/* Outer ambient glow ring */
-.orb-glow-ring{
+/* ── Individual pill positions & sizes ── */
+
+/* Main large center pill — tilted 30deg */
+.pill-main{
+  width:200px;height:80px;
+  top:50%;left:50%;
+  transform:translate(-55%,-50%) rotate(30deg);
+  animation:floatMain 5s ease-in-out infinite;
+}
+@keyframes floatMain{
+  0%,100%{transform:translate(-55%,-50%) rotate(30deg) translateY(0);}
+  50%{transform:translate(-55%,-50%) rotate(30deg) translateY(-14px);}
+}
+
+/* Blue pill top-left — tilted -20deg */
+.pill-b1{
+  width:100px;height:42px;
+  top:8%;left:5%;
+  transform:rotate(-20deg);
+  animation:float1 6s ease-in-out infinite 0.5s;
+}
+
+/* Blue pill bottom-right — tilted 10deg */
+.pill-b2{
+  width:120px;height:48px;
+  bottom:14%;right:4%;
+  transform:rotate(10deg);
+  animation:float2 7s ease-in-out infinite 1s;
+}
+
+/* Blue pill bottom-center — tilted -15deg */
+.pill-b3{
+  width:90px;height:38px;
+  bottom:28%;left:32%;
+  transform:rotate(-15deg);
+  animation:float3 5.5s ease-in-out infinite 0.2s;
+}
+
+/* White pill top-right — tilted 15deg */
+.pill-w1{
+  width:80px;height:32px;
+  top:5%;right:8%;
+  transform:rotate(15deg);
+  animation:float1 6.5s ease-in-out infinite 0.8s;
+}
+
+/* White pill right-center — near vertical */
+.pill-w2{
+  width:65px;height:28px;
+  top:30%;right:2%;
+  transform:rotate(-70deg);
+  animation:float2 5.8s ease-in-out infinite 1.4s;
+}
+
+/* White pill left-center — tilted 40deg */
+.pill-w3{
+  width:72px;height:30px;
+  top:42%;left:2%;
+  transform:rotate(40deg);
+  animation:float3 6.2s ease-in-out infinite 0.3s;
+}
+
+/* White pill bottom-left — tilted -25deg */
+.pill-w4{
+  width:85px;height:34px;
+  bottom:8%;left:8%;
+  transform:rotate(-25deg);
+  animation:float1 7s ease-in-out infinite 1.8s;
+}
+
+/* White pill top-center — near vertical */
+.pill-w5{
+  width:58px;height:24px;
+  top:14%;left:42%;
+  transform:rotate(-80deg);
+  animation:float2 5.4s ease-in-out infinite 0.6s;
+}
+
+@keyframes float1{0%,100%{transform:rotate(-20deg) translateY(0);}50%{transform:rotate(-20deg) translateY(-12px);}}
+@keyframes float2{0%,100%{transform:rotate(10deg) translateY(0);}50%{transform:rotate(10deg) translateY(-16px);}}
+@keyframes float3{0%,100%{transform:rotate(40deg) translateY(0);}50%{transform:rotate(40deg) translateY(-10px);}}
+
+/* ── Dot groups ── */
+.dot-group{
   position:absolute;
-  width:110%;height:110%;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:5px;
+}
+.dot{
+  width:7px;height:7px;
   border-radius:50%;
-  background:radial-gradient(circle, rgba(100,60,255,0.18) 0%, transparent 65%);
-  filter:blur(20px);
-  pointer-events:none;
-  animation:glowPulse 5s ease-in-out infinite alternate;
+  background:radial-gradient(circle at 35% 35%, #7dd8ff, #0e70c8);
+  box-shadow:0 2px 6px rgba(14,112,200,0.5);
 }
-@keyframes glowPulse{from{opacity:0.7;transform:scale(1)}to{opacity:1;transform:scale(1.06)}}
+
+.dg1{top:18%;left:22%;animation:floatDot 6s ease-in-out infinite;}
+.dg2{top:55%;right:15%;animation:floatDot 7s ease-in-out infinite 1s;}
+.dg3{bottom:20%;left:18%;animation:floatDot 5.5s ease-in-out infinite 0.4s;grid-template-columns:repeat(2,1fr);}
+.dg4{top:38%;left:15%;animation:floatDot 6.5s ease-in-out infinite 1.5s;grid-template-columns:repeat(3,1fr);}
+.dg4 .dot:nth-child(2){opacity:0;}
+
+@keyframes floatDot{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
 .orb-glow-ring{position:absolute;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle, rgba(0,132,255,0.15) 0%, transparent 70%);pointer-events:none;}
 
 /* ── Responsive ── */
@@ -297,19 +359,67 @@ body{font-family:var(--font-body);background:#fff;color:var(--ink);-webkit-font-
     </div>
   </div>
 
-  <!-- Right — Orb -->
+  <!-- Right — Floating Pills -->
   <div class="hero-right">
-    <div class="orb-wrap">
-      <div class="orb-glow-ring"></div>
+    <div class="pills-scene">
 
-      <!-- High-fidelity CSS Liquid Glass Orb — matches orb-purple.webm spec exactly -->
-      <div class="orb-css">
-        <div class="orb-layer orb-base"></div>
-        <div class="orb-layer orb-shimmer"></div>
-        <div class="orb-layer orb-inner-glow"></div>
-        <div class="orb-layer orb-specular"></div>
-        <div class="orb-layer orb-rim"></div>
-        <div class="orb-caustics"></div>
+      <!-- Main large blue capsule (center) -->
+      <div class="pill pill-blue pill-main">
+        <div class="pill-shine"></div>
+        <div class="pill-seam"></div>
+      </div>
+
+      <!-- Blue capsules -->
+      <div class="pill pill-blue pill-b1">
+        <div class="pill-shine"></div>
+        <div class="pill-seam"></div>
+      </div>
+      <div class="pill pill-blue pill-b2">
+        <div class="pill-shine"></div>
+        <div class="pill-seam"></div>
+      </div>
+      <div class="pill pill-blue pill-b3">
+        <div class="pill-shine"></div>
+        <div class="pill-seam"></div>
+      </div>
+
+      <!-- White capsules -->
+      <div class="pill pill-white pill-w1">
+        <div class="pill-shine"></div>
+        <div class="pill-seam"></div>
+      </div>
+      <div class="pill pill-white pill-w2">
+        <div class="pill-shine"></div>
+        <div class="pill-seam"></div>
+      </div>
+      <div class="pill pill-white pill-w3">
+        <div class="pill-shine"></div>
+        <div class="pill-seam"></div>
+      </div>
+      <div class="pill pill-white pill-w4">
+        <div class="pill-shine"></div>
+        <div class="pill-seam"></div>
+      </div>
+      <div class="pill pill-white pill-w5">
+        <div class="pill-shine"></div>
+        <div class="pill-seam"></div>
+      </div>
+
+      <!-- Small blue dots -->
+      <div class="dot-group dg1">
+        <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+      </div>
+      <div class="dot-group dg2">
+        <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+      </div>
+      <div class="dot-group dg3">
+        <span class="dot"></span><span class="dot"></span>
+        <span class="dot"></span><span class="dot"></span>
+      </div>
+      <div class="dot-group dg4">
+        <span class="dot"></span><span class="dot"></span><span class="dot"></span>
       </div>
 
     </div>
@@ -561,6 +671,8 @@ body{font-family:var(--font-body);background:#fff;color:var(--ink);-webkit-font-
   .stats-section{padding:50px 40px;}
   .footer{padding:50px 40px 0;}
   .section-h2{font-size:36px;}
+  .pills-scene{width:380px;height:380px;}
+  .pill-main{width:150px;height:60px;}
 }
 @media(max-width:600px){
   .section{padding:50px 20px;}
@@ -572,6 +684,9 @@ body{font-family:var(--font-body);background:#fff;color:var(--ink);-webkit-font-
   .footer-cols{flex-wrap:wrap;gap:32px;}
   .stat-item{flex:0 0 50%;}
   .price-amount{font-size:38px;}
+  .pills-scene{width:280px;height:280px;}
+  .pill-main{width:110px;height:44px;}
+  .hero-right{order:-1;}
 }
 </style>
 
